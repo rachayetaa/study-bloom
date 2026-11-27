@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5ec">
+  <meta name="description" content="Study Bloom — a quiet space to find your rhythm and focus on what matters.">
+  <title>STUDY BLOOM — Find your rhythm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="petal-field" id="petalField" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Study Bloom home">
+      <span class="brand-mark" aria-hidden="true">花</span>
+      <span class="brand-name">STUDY <i>BLOOM</i><small>YOUR LITTLE STUDY RITUAL</small></span>
+    </a>
+    <div class="header-right">
+      <span class="season-note"><span class="season-dot"></span> a quieter kind of focus</span>
+      <button class="icon-button" id="openSettings" type="button" aria-label="Open timer settings" title="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"/><path d="m19.4 13.5 1.1.8-1.5 2.6-1.3-.5a7.8 7.8 0 0 1-1.5.9l-.2 1.4h-3l-.3-1.4a7.8 7.8 0 0 1-1.6-.9l-1.2.5-1.5-2.6 1.1-.8a7 7 0 0 1 0-1.8l-1.1-.8 1.5-2.6 1.2.5a7.8 7.8 0 0 1 1.6-.9l.3-1.4h3l.2 1.4a7.8 7.8 0 0 1 1.5.9l1.3-.5 1.5 2.6-1.1.8a7 7 0 0 1 0 1.8Z" transform="translate(-1 -1) scale(1.08)"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="page-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="eyebrow-line"></span> YOUR SPACE TO BEGIN <span class="eyebrow-line"></span></p>
+      <h1 id="page-title">Find your rhythm.<br><em>Focus on what matters.</em></h1>
+      <p class="intro-copy">A little structure, a little stillness. Make room for the work<br class="desktop-break"> and let the rest unfold.</p>
+    </section>
+
+    <section class="timer-section" aria-label="Pomodoro timer">
+      <div class="session-tabs" role="group" aria-label="Choose timer session">
+        <button class="session-tab active" type="button" data-mode="focus" aria-pressed="true"><span class="tab-dot focus-dot"></span> Focus</button>
+        <button class="session-tab" type="button" data-mode="short" aria-pressed="false"><span class="tab-dot short-dot"></span> Short break</button>
+        <button class="session-tab" type="button" data-mode="long" aria-pressed="false"><span class="tab-dot long-dot"></span> Long break</button>
+      </div>
+
+      <div class="timer-wrap">
+        <svg class="timer-ring" viewBox="0 0 320 320" role="img" aria-label="Session progress">
+          <circle class="ring-track" cx="160" cy="160" r="145"></circle>
+          <circle class="ring-progress" id="progressRing" cx="160" cy="160" r="145"></circle>
+        </svg>
+        <div class="timer-face">
+          <span class="timer-kicker" id="timerKicker">TIME TO FOCUS</span>
+          <div class="time-display" id="timeDisplay" role="timer" aria-live="off">25:00</div>
+          <span class="timer-caption" id="timerCaption">one thing at a time</span>
+          <span class="timer-leaf" aria-hidden="true">✳</span>
+        </div>
+      </div>
+
+      <div class="timer-controls">
+        <button class="control-button primary" id="startPause" type="button"><span class="play-icon" aria-hidden="true">▶</span><span id="startPauseLabel">Start focusing</span></button>
+        <button class="control-button secondary" id="resetTimer" type="button" aria-label="Reset current session"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.8 11a7.3 7.3 0 1 1 .7 4.1M4.8 6.5V11h4.5"/></svg> Reset</button>
+      </div>
+      <p class="keyboard-hint"><kbd>Space</kbd> start / pause <span>·</span> <kbd>R</kbd> reset</p>
+    </section>
+
+    <section class="below-grid" aria-label="Your study progress">
+      <article class="progress-panel">
+        <div class="panel-heading"><div><span class="panel-eyebrow">TODAY'S LITTLE WINS</span><h2>Your rhythm</h2></div><span class="session-count" id="sessionCount">0 <small>/ 4</small></span></div>
+        <div class="session-track" id="sessionTrack" aria-label="0 of 4 focus sessions completed">
+          <span class="session-seed" data-session="1"><i></i></span><span class="track-line"></span>
+          <span class="session-seed" data-session="2"><i></i></span><span class="track-line"></span>
+          <span class="session-seed" data-session="3"><i></i></span><span class="track-line"></span>
+          <span class="session-seed" data-session="4"><i></i></span>
+        </div>
+        <div class="track-labels"><span>Begin</span><span>Keep going</span><span>Almost there</span><span>Bloom</span></div>
+        <p class="progress-note" id="progressNote">Every small step counts. Start with one.</p>
+      </article>
+
+      <article class="goal-panel">
+        <div class="panel-heading"><div><span class="panel-eyebrow">A GENTLE INTENTION</span><h2>Daily focus goal</h2></div><span class="goal-flower" aria-hidden="true">❀</span></div>
+        <div class="goal-main"><strong id="goalProgress">0</strong><span> / <span id="goalTarget">4</span> sessions</span></div>
+        <div class="goal-bar"><span id="goalBarFill"></span></div>
+        <div class="goal-footer"><span id="goalRemaining">4 sessions to go</span><button class="text-button" id="editGoal" type="button">Edit goal <span aria-hidden="true">↗</span></button></div>
+      </article>
+    </section>
+
+    <aside class="quote-strip" aria-live="polite">
+      <span class="quote-mark" aria-hidden="true">“</span>
+      <p id="dailyMessage">Little by little, a little becomes a lot.</p>
+      <span class="quote-credit">A NOTE TO YOURSELF</span>
+    </aside>
+  </main>
+
+  <footer class="site-footer"><span>Made with care</span><span class="footer-flower" aria-hidden="true">✿</span><span>花のように — grow at your own pace</span></footer>
+
+  <dialog class="settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+    <form method="dialog" class="dialog-top"><div><span class="panel-eyebrow">MAKE IT YOURS</span><h2 id="settingsTitle">Timer settings</h2></div><button class="close-button" value="cancel" aria-label="Close settings">×</button></form>
+    <form id="settingsForm" class="settings-form">
+      <label>Focus duration <span><input type="number" id="focusMinutes" min="1" max="120" required> <small>min</small></span></label>
+      <label>Short break <span><input type="number" id="shortMinutes" min="1" max="60" required> <small>min</small></span></label>
+      <label>Long break <span><input type="number" id="longMinutes" min="1" max="90" required> <small>min</small></span></label>
+      <label>Daily focus goal <span><input type="number" id="goalInput" min="1" max="16" required> <small>sessions</small></span></label>
+      <label class="sound-setting">Session sounds <span class="switch-wrap"><input type="checkbox" id="soundToggle"><i class="switch"></i></span></label>
+      <p class="settings-hint">Changes apply to the next session. The current countdown will be reset if you save.</p>
+      <div class="dialog-actions"><button class="control-button secondary" type="button" id="cancelSettings">Cancel</button><button class="control-button primary save-button" type="submit">Save settings</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
